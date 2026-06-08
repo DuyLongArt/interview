@@ -37,8 +37,8 @@ def parse_arguments():
     parser.add_argument(
         "--engine",
         choices=["pandas", "duckdb"],
-        default="pandas",
-        help="Aggregation engine to use (default: pandas)",
+        default="duckdb",
+        help="Aggregation engine to use (default: duckdb, recommended)",
     )
     return parser.parse_args()
 
@@ -155,7 +155,7 @@ def write_results(metrics, output_dir):
     return ctr_path, cpa_path
 
 
-def run_aggregation(input_path, chunk_size, engine="pandas"):
+def run_aggregation(input_path, chunk_size, engine="duckdb"):
     """Runs one aggregation pass, measuring elapsed time and peak memory."""
     tracemalloc.start()
     tracemalloc.reset_peak()
